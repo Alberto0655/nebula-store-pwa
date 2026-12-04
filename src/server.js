@@ -33,4 +33,6 @@ app.get('/api/health', async (_req, res) => {
 app.use(express.static(path.join(__dirname, '../public')));
 app.get('*', (_req, res) => res.sendFile(path.join(__dirname, '../public/index.html')));
 app.use((err, _req, res, _next) => { console.error(err); res.status(500).json({ message: err.message || 'Error interno del servidor.' }); });
-app.listen(PORT, () => console.log(`Tienda PWA disponible en http://localhost:${PORT}`));
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Tienda PWA disponible en el puerto ${PORT}`);
+});

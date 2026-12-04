@@ -1,11 +1,20 @@
+
 const mysql = require('mysql2/promise');
+
 const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost', port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'root', password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'tienda_pwa', waitForConnections: true,
-  connectionLimit: 10, queueLimit: 0
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'tienda_pwa',
+
+    // Activar TLS únicamente en producción cuando DB_SSL=true
+    ssl: process.env.DB_SSL === 'true' ? {} : undefined,
+
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
-module.exports = pool;
 
 pool.getConnection()
     .then(connection => {
@@ -15,3 +24,5 @@ pool.getConnection()
     .catch(error => {
         console.error('ERROR MYSQL:', error.message);
     });
+
+module.exports = pool;

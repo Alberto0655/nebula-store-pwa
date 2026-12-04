@@ -6,3 +6,12 @@ const pool = mysql.createPool({
   connectionLimit: 10, queueLimit: 0
 });
 module.exports = pool;
+
+pool.getConnection()
+    .then(connection => {
+        console.log('CONEXION A MYSQL EXITOSA');
+        connection.release();
+    })
+    .catch(error => {
+        console.error('ERROR MYSQL:', error.message);
+    });

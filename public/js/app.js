@@ -1,4 +1,4 @@
-const API = '/api';
+const API = 'https://nebula-store-api.onrender.com/api';
 let token = localStorage.getItem('nebula_token');
 let currentUser = JSON.parse(localStorage.getItem('nebula_user') || 'null');
 let products = [];
@@ -114,7 +114,7 @@ async function requestWeather() {
   navigator.geolocation.getCurrentPosition(async position => {
     const { latitude, longitude } = position.coords;
     try {
-      const response = await fetch(`/api/weather?lat=${latitude}&lon=${longitude}`);
+      const response = await fetch(`${API}/weather?lat=${latitude}&lon=${longitude}`);
       const data = await response.json(); if (!response.ok) throw new Error(data.message || 'No se pudo consultar el clima.');
       const condition = data.weather[0];
       card.innerHTML = `<div class="weather-data"><img src="https://openweathermap.org/img/wn/${condition.icon}@2x.png" alt="${escapeHtml(condition.description)}"><span class="weather-temp">${Math.round(data.main.temp)}°</span><div class="weather-info"><b>${escapeHtml(data.name)} · ${escapeHtml(condition.description)}</b><small>Sensación ${Math.round(data.main.feels_like)}°C · Humedad ${data.main.humidity}% · Viento ${Math.round(data.wind.speed)} m/s</small></div></div>`;
@@ -131,6 +131,6 @@ document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('cl
 window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferredInstallPrompt = event; $('#installBtn').classList.remove('hidden'); });
 $('#installBtn').addEventListener('click', async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; $('#installBtn').classList.add('hidden'); });
 window.addEventListener('appinstalled', () => toast('Nébula Store se instaló correctamente.'));
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js').catch(error => console.error('SW:', error)));
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(error => console.error('SW:', error)));
 updateSessionUI(); loadProducts();
 if (currentUser) requestWeather();

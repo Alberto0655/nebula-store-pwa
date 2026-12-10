@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111827"><meta name="description" content="Nébula Store, tienda en línea demostrativa con pagos seguros y experiencia PWA.">
-  <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./css/styles.css">
   <title>Nébula Store | Tecnología para todos</title>
 </head>
 <body>
@@ -27,5 +27,5 @@
     <form id="authForm"><div id="nameField" class="form-field hidden"><label for="name">Nombre completo</label><input id="name" name="name" autocomplete="name" placeholder="Tu nombre"></div><div class="form-field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="correo@ejemplo.com"></div><div class="form-field"><label for="password">Contraseña</label><input id="password" name="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Mínimo 8 caracteres"></div><button class="btn btn-primary full" id="authSubmit">Iniciar sesión</button></form><p class="switch-auth"><span id="switchText">¿No tienes cuenta?</span> <button id="switchAuth" type="button">Regístrate</button></p>
   </div></div>
   <div class="modal-backdrop hidden" id="paymentModal"><div class="modal payment-modal"><button class="modal-close" data-close="paymentModal">×</button><span class="eyebrow">PAGO SEGURO</span><h2>Finalizar compra</h2><div id="paymentProduct" class="payment-product"></div><p class="payment-note">Este proyecto utiliza el entorno de pruebas PayPal Sandbox. No se realizará un cobro real.</p><div id="paypalButtons"></div><button class="btn btn-ghost full" data-close="paymentModal">Cancelar</button></div></div>
-  <script src="/js/config.js" defer></script><script src="/js/app.js" defer></script>
+  <script src="./js/config.js" defer></script><script src="./js/app.js" defer></script>
 </body></html>
